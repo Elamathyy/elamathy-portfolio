@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Globe } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import Magnetic from '../components/Magnetic';
 import ProjectArtwork from '../components/ProjectArtwork';
@@ -20,56 +20,19 @@ export default function Home() {
   return (
     <div className="page-home">
       {/* Hero Section */}
-      <section className="hero-section">
-        <div className="hero-portrait-stage">
-          <img
-            src={PROFILE.portrait}
-            alt={PROFILE.name}
-            className="hero-portrait"
-          />
-          <div className="hero-portrait-vignette" aria-hidden="true" />
+      <section className="hero-editorial">
+        <div className="hero-editorial-copy">
+          <p className="hero-editorial-eyebrow"><span aria-hidden="true" /> Tamil Nadu, India</p>
+          <h1>{PROFILE.name}</h1>
+          <p className="hero-editorial-role">{PROFILE.heroRoles[0]} <span aria-hidden="true">/</span> {PROFILE.heroRoles[1]}</p>
+          <p className="hero-editorial-description">Building practical projects in machine learning, analytics and software engineering.</p>
+          <div className="hero-editorial-actions">
+            <Link to="/work">View projects <ArrowUpRight size={17} /></Link>
+            <a href="mailto:elamathy.el@gmail.com">Contact me <ArrowUpRight size={17} /></a>
+          </div>
         </div>
-
-        <motion.div
-          className="hero-location-pill"
-          initial={{ x: -30, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="hero-location-text">
-            <span>Located in</span>
-            <strong>Tamil Nadu, India</strong>
-          </div>
-          <div className="hero-globe-circle">
-            <Globe className="hero-globe-icon" size={28} strokeWidth={1.35} />
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="hero-role-block"
-          initial={{ y: 24, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <ArrowDownRight className="hero-role-arrow" size={26} strokeWidth={1.7} />
-          <p className="hero-role-lines">
-            <span>{PROFILE.heroRoles[0]}</span>
-            <span>{PROFILE.heroRoles[1]}</span>
-          </p>
-        </motion.div>
-
-        <div className="hero-marquee-wrap" aria-label={PROFILE.name}>
-          <div className="hero-marquee-track">
-            <h1 className="hero-marquee-text">
-              {PROFILE.name} <span className="marquee-dash">—</span>
-            </h1>
-            <span className="hero-marquee-text" aria-hidden="true">
-              {PROFILE.name} <span className="marquee-dash">—</span>
-            </span>
-            <span className="hero-marquee-text" aria-hidden="true">
-              {PROFILE.name} <span className="marquee-dash">—</span>
-            </span>
-          </div>
+        <div className="hero-editorial-portrait">
+          <img src={PROFILE.portrait} alt={`Portrait of ${PROFILE.name}`} fetchPriority="high" />
         </div>
       </section>
 
