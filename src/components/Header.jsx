@@ -67,6 +67,7 @@ export default function Header() {
               </Magnetic>
             );
           })}
+          <a className="nav-resume" href="https://github.com/Elamathyy" target="_blank" rel="noreferrer">GitHub ↗</a>
           <a className="nav-resume" href={PROFILE.resumeUrl} download>Résumé ↗</a>
         </nav>
 

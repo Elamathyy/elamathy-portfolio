@@ -82,6 +82,7 @@ export const PROFILE = {
       links: [
         { label: 'Interactive search', href: 'https://rulecheck-elamathy.netlify.app/search.html', primary: true },
         { label: 'Recorded demo', href: 'https://rulecheck-elamathy.netlify.app/' },
+        { label: 'GitHub', href: 'https://github.com/Elamathyy/RuleCheck' },
       ],
     },
     {
@@ -169,6 +170,7 @@ export const PROFILE = {
       tech: ['Data Analytics', 'Dashboard', 'Retail'],
       links: [
         { label: 'Live Demo', href: 'https://elamathy-retail-analytics.netlify.app/', primary: true },
+        { label: 'Results on GitHub', href: 'https://github.com/Elamathyy/intelliops/blob/main/retail-results.csv' },
       ],
     },
     {
