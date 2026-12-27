@@ -1,19 +1,30 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import ProjectArtwork from './ProjectArtwork';
 
 export default function ProjectModal({ project, onClose }) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
   useEffect(() => {
     if (!project) return undefined;
+    const previous = document.activeElement;
+    closeRef.current?.focus();
     const handleKey = (e) => {
       if (e.key === 'Escape') onClose();
+      if (e.key !== 'Tab') return;
+      const items = dialogRef.current?.querySelectorAll('a[href], button:not([disabled])');
+      if (!items?.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKey);
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKey);
+      previous?.focus?.();
     };
   }, [project, onClose]);
 
@@ -31,6 +42,7 @@ export default function ProjectModal({ project, onClose }) {
           aria-labelledby="project-modal-title"
         >
           <motion.div
+            ref={dialogRef}
             className="modal-card"
             initial={{ opacity: 0, y: 36, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -40,6 +52,7 @@ export default function ProjectModal({ project, onClose }) {
           >
             <button
               type="button"
+              ref={closeRef}
               className="modal-close"
               onClick={onClose}
               aria-label="Close project details"
@@ -62,14 +75,14 @@ export default function ProjectModal({ project, onClose }) {
               </h3>
               <p className="modal-subtitle">{project.subtitle}</p>
 
-              <div className="modal-metrics">
-                {project.metrics.map((m) => (
+              {(project.metrics?.length > 0) && <div className="modal-metrics">
+                {(project.metrics || []).map((m) => (
                   <div key={m.label} className="modal-metric">
                     <span className="modal-metric-value">{m.value}</span>
                     <span className="modal-metric-label">{m.label}</span>
                   </div>
                 ))}
-              </div>
+              </div>}
 
               <ul className="modal-highlights">
                 {project.highlights.map((item) => (

@@ -14,7 +14,6 @@ const NAV_ITEMS = [
 export default function Header() {
   const { pathname } = useLocation();
   const isDarkHero = pathname === '/contact';
-  const isGreyHero = pathname === '/';
   const [menuOpen, setMenuOpen] = useState(false);
   const [showFloatingBtn, setShowFloatingBtn] = useState(false);
 
@@ -38,7 +37,7 @@ export default function Header() {
     };
   }, [menuOpen]);
 
-  const textToneClass = isDarkHero || isGreyHero ? 'header-light' : 'header-dark';
+  const textToneClass = isDarkHero ? 'header-light' : 'header-dark';
 
   return (
     <>
@@ -68,11 +67,12 @@ export default function Header() {
               </Magnetic>
             );
           })}
+          <a className="nav-resume" href={PROFILE.resumeUrl} download>Résumé ↗</a>
         </nav>
 
         <button
           type="button"
-          className={`mobile-menu-trigger ${isDarkHero || isGreyHero ? 'light' : 'dark'}`}
+          className={`mobile-menu-trigger ${isDarkHero ? 'light' : 'dark'}`}
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
         >

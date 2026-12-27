@@ -1,6 +1,35 @@
 import React from 'react';
 
 export default function ProjectArtwork({ project }) {
+  if (project.preview) {
+    return <img className="project-preview-image" src={project.preview} alt={`${project.title} dashboard preview`} loading="lazy" />;
+  }
+  if (project.id === 'rulecheck') {
+    return (
+      <div className="art-plate art-plate--violet" aria-hidden="true">
+        <div className="art-grid" />
+        <div className="art-top-badge">RAG · Regulatory Research</div>
+        <svg viewBox="0 0 420 220" className="art-svg">
+          <rect x="42" y="37" width="152" height="145" rx="13" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.4)" />
+          <text x="59" y="62" fill="#fff" fontSize="12" fontWeight="600">RBI directions</text>
+          {[80, 94, 108, 136, 150].map((y, i) => (
+            <rect key={y} x="59" y={y} width={i % 2 ? 104 : 118} height="5" rx="2.5" fill={i === 3 ? '#c4b5fd' : 'rgba(255,255,255,.4)'} />
+          ))}
+          <path d="M194 109 H238" stroke="#c4b5fd" strokeWidth="2" strokeDasharray="5 4" />
+          <rect x="238" y="59" width="139" height="104" rx="13" fill="rgba(255,255,255,.13)" stroke="#c4b5fd" />
+          <text x="254" y="84" fill="#fff" fontSize="12" fontWeight="600">Source answer</text>
+          <path d="M255 99h102 M255 111h82 M255 123h94" stroke="rgba(255,255,255,.5)" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="354" cy="143" r="11" fill="#c4b5fd" />
+          <path d="m349 143 3 3 6-7" fill="none" stroke="#282044" strokeWidth="2" />
+        </svg>
+        <div className="art-bottom-metrics">
+          <span><strong>BM25</strong> Lexical</span>
+          <span><strong>BGE</strong> Semantic</span>
+          <span><strong>RBI</strong> Citations</span>
+        </div>
+      </div>
+    );
+  }
   if (project.id === 'complaintiq') {
     return (
       <div className="art-plate art-plate--cobalt" aria-hidden="true">

@@ -111,11 +111,11 @@ export default function Footer({ compact = false }) {
                 <span>{PROFILE.email}</span>
               </a>
             </Magnetic>
-            <Magnetic strength={0.18}>
+            {PROFILE.phoneRaw && <Magnetic strength={0.18}>
               <a href={`tel:${PROFILE.phoneRaw}`} className="pill-btn pill-btn--dark">
                 <span>{PROFILE.phone}</span>
               </a>
-            </Magnetic>
+            </Magnetic>}
             <Magnetic strength={0.18}>
               <a
                 href={PROFILE.resumeUrl}

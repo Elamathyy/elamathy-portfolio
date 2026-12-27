@@ -19,11 +19,11 @@ export default function Preloader({ onFinish }) {
     if (index === GREETINGS.length - 1) {
       const endTimer = setTimeout(() => {
         setDone(true);
-      }, 420);
+      }, 160);
       return () => clearTimeout(endTimer);
     }
 
-    const delay = index === 0 ? 520 : 190;
+    const delay = index === 0 ? 320 : 90;
     const timer = setTimeout(() => {
       setIndex((prev) => prev + 1);
     }, delay);
@@ -38,7 +38,7 @@ export default function Preloader({ onFinish }) {
           initial={{ y: 0 }}
           exit={{
             y: '-108%',
-            transition: { duration: 0.78, ease: [0.76, 0, 0.24, 1] },
+            transition: { duration: 0.35, ease: [0.76, 0, 0.24, 1] },
           }}
           aria-hidden="true"
         >

@@ -4,18 +4,12 @@ import { motion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Globe } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import Magnetic from '../components/Magnetic';
-import ProjectArtwork from '../components/ProjectArtwork';
+import ProjectCard from '../components/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
 import Footer from '../components/Footer';
 
 export default function Home() {
-  const [hoveredProject, setHoveredProject] = useState(null);
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const [selectedProject, setSelectedProject] = useState(null);
-
-  const handleListMouseMove = (e) => {
-    setCursor({ x: e.clientX, y: e.clientY });
-  };
 
   return (
     <div className="page-home">
@@ -59,9 +53,11 @@ export default function Home() {
         </motion.div>
 
         <div className="hero-name-wrap">
+          <p className="hero-study-label">B.Tech · Artificial Intelligence &amp; Data Science</p>
           <h1 className="hero-name">{PROFILE.name}</h1>
           <div className="hero-actions">
             <Link to="/work" className="hero-action-primary">View projects <ArrowUpRight size={16} /></Link>
+            <a className="hero-action-secondary" href={PROFILE.resumeUrl} download>Download résumé <ArrowUpRight size={16} /></a>
             <a className="hero-action-secondary" href="mailto:elamathy.el@gmail.com">Contact me <ArrowUpRight size={16} /></a>
           </div>
         </div>
@@ -99,86 +95,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Recent Work Interactive List */}
-      <section
-        className="recent-work-section container"
-        onMouseMove={handleListMouseMove}
-      >
-        <p className="section-eyebrow">Recent work</p>
-
-        <div className="work-list">
-          {PROFILE.projects.map((project) => (
-            <button
-              key={project.id}
-              type="button"
-              className="work-row"
-              onMouseEnter={() => setHoveredProject(project)}
-              onMouseLeave={() => setHoveredProject(null)}
-              onClick={() => setSelectedProject(project)}
-            >
-              <span className="work-row-title">{project.title}</span>
-              <span className="work-row-role">{project.roleLabel}</span>
-            </button>
-          ))}
+      <section className="skills-strip container" aria-labelledby="skills-title">
+        <p className="section-eyebrow">Core toolkit</p>
+        <h2 id="skills-title">Skills at a glance</h2>
+        <div className="skills-strip-list">
+          {['Python', 'SQL', 'Machine Learning', 'RAG & NLP', 'FastAPI', 'Power BI', 'React'].map(skill => <span key={skill}>{skill}</span>)}
         </div>
+      </section>
 
-        {/* Floating preview card on desktop hover */}
-        {hoveredProject && (
-          <motion.div
-            className="work-hover-preview"
-            style={{
-              left: cursor.x,
-              top: cursor.y,
-            }}
-            initial={{ scale: 0.85, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.85, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <div className="work-hover-inner">
-              <ProjectArtwork project={hoveredProject} />
-              <div className="work-hover-badge">View</div>
-            </div>
-          </motion.div>
-        )}
-
-        {/* Showcase Cards Grid */}
-        <div className="showcase-grid">
-          {PROFILE.projects.map((project, idx) => (
-            <motion.article
-              key={project.id}
-              className="showcase-card"
-              initial={{ y: 36, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{
-                duration: 0.6,
-                delay: idx * 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              onClick={() => setSelectedProject(project)}
-            >
-              <div className="showcase-art-wrap">
-                <ProjectArtwork project={project} />
-              </div>
-              <div className="showcase-meta">
-                <div>
-                  <h3>{project.title}</h3>
-                  <p>{project.subtitle}</p>
-                </div>
-                <span className="showcase-tech">{project.cardMeta}</span>
-              </div>
-            </motion.article>
-          ))}
+      <section className="featured-projects container" aria-labelledby="featured-title">
+        <div className="featured-heading">
+          <div><p className="section-eyebrow">Selected work</p><h2 id="featured-title">Projects in practice</h2></div>
+          <Link to="/work" className="inline-arrow-link">All projects <ArrowUpRight size={16} /></Link>
         </div>
-
-        <div className="more-work-wrap">
-          <Magnetic strength={0.22}>
-            <Link to="/work" className="pill-btn pill-btn--light">
-              <span>More work</span>
-              <sup className="pill-count">{PROFILE.projects.length}</sup>
-            </Link>
-          </Magnetic>
+        <div className="project-card-grid">
+          {PROFILE.projects.map(project => <ProjectCard key={project.id} project={project} onDetails={() => setSelectedProject(project)} />)}
         </div>
       </section>
 
