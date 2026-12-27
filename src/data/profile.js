@@ -109,8 +109,8 @@ export const PROFILE = {
       ],
       tech: ['Python', 'NLP', 'TF-IDF', 'MiniLM', 'FastAPI', 'SQL'],
       links: [
-        { label: 'Live Demo', href: 'https://complaintiq-elamathy.onrender.com/', primary: true },
-        { label: 'API Docs', href: 'https://complaintiq-elamathy.onrender.com/docs' },
+        { label: 'Analytics Demo', href: 'https://complaintiq-elamathy-demo.netlify.app/', primary: true },
+        { label: 'Backend API', href: 'https://complaintiq-elamathy.onrender.com/docs' },
         { label: 'GitHub', href: 'https://github.com/Elamathyy/complaintiq' },
       ],
     },
@@ -140,8 +140,8 @@ export const PROFILE = {
       ],
       tech: ['Python', 'scikit-learn', 'LightGBM', 'FastAPI', 'SQLite', 'JavaScript'],
       links: [
-        { label: 'Live Demo', href: 'https://intelliops-elamathy.onrender.com/', primary: true },
-        { label: 'API Docs', href: 'https://intelliops-elamathy.onrender.com/docs' },
+        { label: 'Interactive Demo', href: 'https://intelliops-elamathy-demo.netlify.app/', primary: true },
+        { label: 'Backend API', href: 'https://intelliops-elamathy.onrender.com/docs' },
         {
           label: 'Retail Results CSV',
           href: 'https://github.com/Elamathyy/intelliops/blob/main/retail-results.csv',
