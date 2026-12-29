@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDownLeft } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import Magnetic from './Magnetic';
 
@@ -98,8 +98,11 @@ export default function Footer({ compact = false }) {
             <div className="footer-divider-line" />
             <div className="footer-orb-position">
               <Magnetic strength={0.32}>
-                <Link to="/contact" className="circle-cta circle-cta--blue">
+                <Link to="/contact" className="circle-cta circle-cta--blue cta-pill">
                   <span>Get in touch</span>
+                  <span className="cta-pill-arrow" aria-hidden="true">
+                    <ArrowUpRight size={17} strokeWidth={1.8} />
+                  </span>
                 </Link>
               </Magnetic>
             </div>
@@ -116,6 +119,21 @@ export default function Footer({ compact = false }) {
                 <span>{PROFILE.phone}</span>
               </a>
             </Magnetic>}
+            {PROFILE.socials
+              .filter((social) => social.label === 'LinkedIn' || social.label === 'GitHub')
+              .map((social) => (
+                <Magnetic key={social.label} strength={0.18}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pill-btn pill-btn--dark footer-social-cta"
+                  >
+                    <span>{social.label}</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </Magnetic>
+              ))}
             <Magnetic strength={0.18}>
               <a
                 href={PROFILE.resumeUrl}

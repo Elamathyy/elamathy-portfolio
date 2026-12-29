@@ -2242,3 +2242,71 @@ a:focus-visible, button:focus-visible { outline: 3px solid #455ce9; outline-offs
 
 /* Portrait backdrop matched to the supplied photo. */
 .hero-section { background: linear-gradient(to bottom, #888da1 0%, #9299ac 52%, #8d94a7 100%); }
+
+/* Clear, touch-friendly calls to action for profile and contact navigation. */
+.circle-cta.cta-pill {
+  width: min(100%, 224px);
+  height: auto;
+  min-height: 68px;
+  border-radius: 999px;
+  padding: 12px 14px 12px 24px;
+  display: inline-flex;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: visible;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(28, 29, 32, 0.12);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease, box-shadow 260ms ease;
+}
+
+.cta-pill-arrow {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
+}
+
+.circle-cta.cta-pill:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 18px 36px rgba(28, 29, 32, 0.2);
+}
+
+.circle-cta.cta-pill:hover .cta-pill-arrow {
+  transform: translate(2px, -2px);
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.circle-cta.cta-pill:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.circle-cta.cta-pill:focus-visible {
+  outline: 3px solid var(--accent-blue);
+  outline-offset: 5px;
+}
+
+@media (max-width: 760px) {
+  .circle-cta.cta-pill {
+    min-height: 62px;
+    padding: 10px 12px 10px 20px;
+    font-size: 0.95rem;
+  }
+
+  .cta-pill-arrow {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle-cta.cta-pill,
+  .cta-pill-arrow {
+    transition: none;
+  }
+}

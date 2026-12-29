@@ -86,8 +86,11 @@ export default function Home() {
             <p className="intro-copy">{PROFILE.summary}</p>
             <div className="intro-cta-wrap">
               <Magnetic strength={0.3}>
-                <Link to="/about" className="circle-cta circle-cta--dark">
+                <Link to="/about" className="circle-cta circle-cta--dark cta-pill">
                   <span>About me</span>
+                  <span className="cta-pill-arrow" aria-hidden="true">
+                    <ArrowUpRight size={17} strokeWidth={1.8} />
+                  </span>
                 </Link>
               </Magnetic>
             </div>
